@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Datos Enviados - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="datos-container">
+    <h1>¡Gracias por contactarnos!</h1>
+    <p>Hemos recibido tu mensaje correctamente:</p>
+    
+    <div class="dato-item">
+        <div class="dato-label">Nombre:</div>
+        <div class="dato-value">{{ nombre }}</div>
+    </div>
+    
+    <div class="dato-item">
+        <div class="dato-label">Email:</div>
+        <div class="dato-value">{{ email }}</div>
+    </div>
+    
+    <div class="dato-item">
+        <div class="dato-label">Mensaje:</div>
+        <div class="dato-value">{{ mensaje }}</div>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <a href="{{ url_for('contacto') }}" style="color: #007bff; text-decoration: none;">
+            ← Volver al formulario
+        </a>
+    </div>
+</div>
+{% endblock %}

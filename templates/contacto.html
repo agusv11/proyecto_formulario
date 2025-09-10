@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Contacto - {{ super() }}{% endblock %}
+
+{% block content %}
+<h1>Formulario de Contacto</h1>
+<p>Por favor, completa el siguiente formulario y nos pondremos en contacto contigo.</p>
+
+<form method="POST" action="{{ url_for('contacto') }}">
+    <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required 
+               value="{{ request.form.nombre if request.form.nombre }}">
+    </div>
+    
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required 
+               value="{{ request.form.email if request.form.email }}">
+    </div>
+    
+    <div class="form-group">
+        <label for="mensaje">Mensaje:</label>
+        <textarea id="mensaje" name="mensaje" required>{{ request.form.mensaje if request.form.mensaje }}</textarea>
+    </div>
+    
+    <button type="submit">Enviar Mensaje</button>
+</form>
+{% endblock %}
